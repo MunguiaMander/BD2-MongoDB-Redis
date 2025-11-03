@@ -1,0 +1,45 @@
+<div class="app-container">
+  <p-toast></p-toast>
+  <div class="app-header">
+    <h1 class="app-title" (click)="goHome()">
+      DataCorp Indexing Service
+    </h1>
+    <p class="app-subtitle">Búsqueda rápida de productos</p>
+  </div>
+
+  <div class="main-content">
+    <div class="control-section">
+      <div class="upload-section">
+        <h3>Cargar datos</h3>
+        <app-file-upload (onUpload)="onFileUpload($event)"   (onUploadComplete)="onUploadComplete()"
+                         (onDataCleared)="onDataCleared()" (onOpenMetrics)="onOpenMetrics()" >>
+        </app-file-upload>
+      </div>
+
+      <div class="search-section">
+        <h3>Buscar productos</h3>
+        <app-search (onSearch)="onSearch($event)" (onClear)="onClearSearch()"></app-search>
+      </div>
+    </div>
+    <div class="results-wrapper">
+      <app-product-list
+        [products]="products"
+        [totalResults]="totalResults"
+        [loading]="loading"
+        [pageSize]="pageSize"
+        (onPageChange)="onPageChange($event)"
+        (onPageSizeChanged)="onPageSizeChange($event)">
+      </app-product-list>
+    </div>
+  </div>
+
+  <app-metrics-modal
+    [visible]="metricsVisible"
+    [metrics]="metrics"
+    [loading]="metricsLoading"
+    (onClose)="onCloseMetrics()"
+    (onRefresh)="onRefreshMetrics()">
+  </app-metrics-modal>
+
+</div>
+

@@ -1,0 +1,97 @@
+<p-dialog
+  [(visible)]="visible"
+  [modal]="true"
+  [style.width]="'600px'"
+  [styleClass]="'metrics-dialog'"
+  (onHide)="closeModal()">
+
+  <div *ngIf="loading" class="loading-state">
+    <p>Cargando metricas...</p>
+  </div>
+
+  <div *ngIf="!loading && metrics" class="metrics-container">
+
+    <!-- RAM -->
+    <div class="metric-section">
+      <h3>RAM (Springboot)</h3>
+      <div class="metric-row">
+        <span>Usada:</span>
+        <strong>{{ metrics.ram.usedMB }} MB / {{ metrics.ram.maxMB }} MB</strong>
+      </div>
+      <div class="metric-row">
+        <span>Total Asignada:</span>
+        <strong>{{ metrics.ram.totalMB }} MB</strong>
+      </div>
+      <div class="metric-row">
+        <span>Disponible:</span>
+        <strong>{{ metrics.ram.freeMB }} MB</strong>
+      </div>
+      <div class="metric-row">
+        <span>Porcentaje Usado:</span>
+        <strong [ngClass]="{ 'high': parseFloat(metrics.ram.percentage) > 80 }">
+          {{ metrics.ram.percentage }}
+        </strong>
+      </div>
+    </div>
+
+    <!-- MONGODB -->
+    <div class="metric-section">
+      <h3>MongoDB (Documentos)</h3>
+      <div class="metric-row">
+        <span>Total Documentos:</span>
+        <strong>{{ metrics.mongodb.documentCount | number }}</strong>
+      </div>
+      <div class="metric-row">
+        <span>Tamaño Aproximado:</span>
+        <strong>{{ metrics.mongodb.sizeMB }} MB</strong>
+      </div>
+    </div>
+
+    <!-- REDIS -->
+    <div class="metric-section">
+      <h3>Redis (Cache)</h3>
+      <div class="metric-row">
+        <span>Productos en Cache:</span>
+        <strong>{{ metrics.redis.productsCached | number }}</strong>
+      </div>
+      <div class="metric-row">
+        <span>Busquedas en Cache:</span>
+        <strong>{{ metrics.redis.searchesCached | number }}</strong>
+      </div>
+      <div class="metric-row">
+        <span>Total Keys:</span>
+        <strong>{{ metrics.redis.totalKeys | number }}</strong>
+      </div>
+      <div class="metric-row">
+        <span>Tamaño Aproximado:</span>
+        <strong>{{ metrics.redis.sizeMB }} MB</strong>
+      </div>
+    </div>
+
+    <!-- TIMESTAMP -->
+    <div class="metric-timestamp">
+      <small>Actualizado: {{ metrics.timestamp | date:'short' }}</small>
+    </div>
+
+  </div>
+
+  <ng-template pTemplate="footer">
+    <button
+      pButton
+      type="button"
+      label="Actualizar"
+      icon="pi pi-refresh"
+      (click)="refresh()"
+      [disabled]="loading">
+    </button>
+    <button
+      pButton
+      type="button"
+      label="Cerrar"
+      icon="pi pi-times"
+      class="p-button-secondary"
+      (click)="closeModal()">
+    </button>
+  </ng-template>
+
+</p-dialog>

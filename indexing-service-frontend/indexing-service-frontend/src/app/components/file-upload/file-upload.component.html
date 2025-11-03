@@ -1,0 +1,54 @@
+<div class="file-upload-container">
+  <div class="upload-input">
+    <input
+      type="file"
+      #fileInput
+      (change)="onFileSelected($event)"
+      accept=".csv"
+      style="display: none"
+    />
+    <button (click)="fileInput.click()" class="btn-select">
+      Seleccionar archivo CSV
+    </button>
+
+    <button
+      pButton
+      type="button"
+      label="Limpiar Base de Datos"
+      icon="pi pi-trash"
+      class="p-button-danger"
+      (click)="clearDatabase()"
+      [disabled]="loading">
+    </button>
+
+    <button
+      pButton
+      type="button"
+      label="Métricas"
+      icon="pi pi-chart-bar"
+      class="p-button-info"
+      (click)="openMetrics()"
+      [disabled]="loading">
+    </button>
+
+  </div>
+
+  <div *ngIf="selectedFile && !loading" class="file-info">
+    <p>{{ message }}</p>
+    <button (click)="upload()" class="btn-upload">Cargar y procesar</button>
+  </div>
+
+  <div *ngIf="loading" class="loading-container">
+    <p class="loading-message">{{ message }}</p>
+    <p-progressBar [value]="progress" class="progress-bar"></p-progressBar>
+    <p class="progress-percentage">{{ progress }}%</p>
+  </div>
+
+  <div *ngIf="!loading && message && messageType === 'success'" class="success-message">
+    <p>{{ message }}</p>
+  </div>
+
+  <div *ngIf="!loading && message && messageType === 'error'" class="error-message">
+    <p>{{ message }}</p>
+  </div>
+</div>

@@ -1,0 +1,57 @@
+.metrics-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background-color: #e8eef5;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.metric-section {
+  border-left: 4px solid #2196F3;
+  padding-left: 15px;
+  padding-bottom: 15px;
+
+  h3 {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+  }
+}
+
+.metric-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 13px;
+
+  span {
+    color: #666;
+  }
+
+  strong {
+    color: #2196F3;
+    font-weight: 600;
+
+    &.high {
+      color: #ff6b6b;
+    }
+  }
+}
+
+.metric-timestamp {
+  text-align: center;
+  padding-top: 10px;
+  border-top: 1px solid #f0f0f0;
+  color: #999;
+  font-size: 12px;
+}
+
+.loading-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: #666;
+}

@@ -1,0 +1,23 @@
+<div class="search-container">
+  <div class="search-input-group">
+    <input
+      type="text"
+      [(ngModel)]="searchQuery"
+      (input)="onInputChange()"
+      (keypress)="onKeyPress($event)"
+      placeholder="Escribe un producto..."
+      class="search-input"
+    />
+    <button (click)="search()" class="btn-search">Buscar</button>
+    <button (click)="clearSearch()" class="btn-clear" *ngIf="searchQuery">✕</button>
+  </div>
+
+  <!-- Autocomplete suggestions -->
+  <div class="suggestions-dropdown" *ngIf="showSuggestions && suggestions.length > 0">
+    <div class="suggestion-item"
+         *ngFor="let suggestion of suggestions"
+         (click)="selectSuggestion(suggestion)">
+      {{ suggestion }}
+    </div>
+  </div>
+</div>
